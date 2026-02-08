@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Awesome List Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://uicdn.toast.com/editor/latest/toastui-editor.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="halo halo-one" aria-hidden="true"></div>
+  <div class="halo halo-two" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar panel">
+      <div class="brand">
+        <p class="eyebrow">Specialized Tooling</p>
+        <h1>Awesome List Maker</h1>
+        <p class="subtitle">Design polished and informative awesome lists with guided structure and advanced markdown editing.</p>
+      </div>
+      <div class="actions">
+        <button class="button button-primary" id="newTemplateBtn" type="button">Apply Starter Template</button>
+        <button class="button" id="rebuildBtn" type="button">Generate From Builder</button>
+        <button class="button" id="importBtn" type="button">Import .md</button>
+        <button class="button button-accent" id="downloadBtn" type="button">Download README.md</button>
+        <input id="importFileInput" type="file" accept=".md,.markdown,text/markdown" hidden>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel controls">
+        <section class="group">
+          <h2>List Setup</h2>
+          <label for="listName">Awesome List Title</label>
+          <input id="listName" type="text" placeholder="Awesome Observability">
+
+          <label for="listDescription">Short Description</label>
+          <textarea id="listDescription" rows="3" placeholder="Curated tools, guides, and communities for building reliable observability workflows."></textarea>
+        </section>
+
+        <section class="group">
+          <h2>Starter Preset</h2>
+          <label for="presetSelect">Template Focus</label>
+          <div class="inline-controls">
+            <select id="presetSelect">
+              <option value="general">General</option>
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="ai">AI + LLM</option>
+            </select>
+            <button class="button button-small" id="applyPresetBtn" type="button">Load Preset</button>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>Category Builder</h2>
+          <label for="categoryName">Category Name</label>
+          <input id="categoryName" type="text" placeholder="Learning Resources">
+
+          <label for="categoryNote">Optional Category Intro</label>
+          <textarea id="categoryNote" rows="2" placeholder="Useful docs, tutorials, and references."></textarea>
+
+          <button class="button" id="addCategoryBtn" type="button">Add Category</button>
+          <ul id="categoryList" class="category-list"></ul>
+        </section>
+
+        <section class="group">
+          <h2>Resource Builder</h2>
+          <label for="entryCategory">Category</label>
+          <select id="entryCategory"></select>
+
+          <label for="entryTitle">Resource Name</label>
+          <input id="entryTitle" type="text" placeholder="Example Project">
+
+          <label for="entryUrl">Resource URL</label>
+          <input id="entryUrl" type="url" placeholder="https://example.com">
+
+          <label for="entryDescription">Why It Matters</label>
+          <textarea id="entryDescription" rows="2" placeholder="Briefly explain what makes this useful."></textarea>
+
+          <label for="entryTags">Tags (comma separated)</label>
+          <input id="entryTags" type="text" placeholder="docs, open source, beginner">
+
+          <button class="button" id="addEntryBtn" type="button">Add Resource</button>
+        </section>
+
+        <section class="group">
+          <h2>Quality Guard</h2>
+          <div class="score-card">
+            <span id="qualityScore">0%</span>
+            <small>Awesome list quality score</small>
+          </div>
+          <div class="inline-controls">
+            <button class="button button-small" id="syncBtn" type="button">Sync Builder From Markdown</button>
+            <button class="button button-small" id="copyBtn" type="button">Copy Markdown</button>
+          </div>
+          <ul id="qualityChecklist" class="quality-checklist"></ul>
+        </section>
+
+        <section class="group">
+          <h2>Package Export</h2>
+          <label class="checkbox-line" for="includeLicenseCheck">
+            <input id="includeLicenseCheck" type="checkbox" checked>
+            Include LICENSE template
+          </label>
+          <label for="licenseOwner">License Copyright Holder</label>
+          <input id="licenseOwner" type="text" placeholder="Jason Smith">
+
+          <label for="licenseYear">License Year</label>
+          <input id="licenseYear" type="text" placeholder="2026">
+
+          <label class="checkbox-line" for="includeContributingCheck">
+            <input id="includeContributingCheck" type="checkbox" checked>
+            Include CONTRIBUTING.md template
+          </label>
+          <button class="button button-primary" id="exportPackageBtn" type="button">Export Awesome Package (.zip)</button>
+        </section>
+
+        <p id="statusMessage" class="status-message" aria-live="polite"></p>
+      </aside>
+
+      <section class="panel editor-panel">
+        <div class="editor-toolbar">
+          <p>WYSIWYG Markdown Editor</p>
+          <button class="button button-small" id="rawToggleBtn" type="button">Show Raw Markdown</button>
+        </div>
+        <div id="editor"></div>
+        <div class="stats-row">
+          <span id="wordCount">Words: 0</span>
+          <span id="resourceCount">Resources: 0</span>
+          <span id="sectionCount">Sections: 0</span>
+          <span id="autosaveState">Autosave: idle</span>
+        </div>
+        <pre id="rawPreview" class="raw-preview hidden"></pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
